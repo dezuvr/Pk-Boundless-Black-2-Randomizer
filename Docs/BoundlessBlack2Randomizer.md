@@ -2,13 +2,19 @@
 
 Abre `PkBoundlessBlack2Randomizer.exe`, selecciona la ROM original de Boundless Black 2 v1.0.6 y elige un nombre de salida nuevo. Marca las opciones que quieras aplicar y pulsa **Generar ROM**. Dejar la semilla vacía genera una nueva. La aplicación muestra la semilla usada y guarda junto a la ROM un registro `.randomizer.txt` con la configuración, los SHA-256 y el resultado de cada casilla procesada.
 
-La aplicación WinForms compila como proyecto separado en .NET Framework 4.8 con sus propios lectores NitroFS y NARC. El primer uso genera automáticamente el catálogo local al seleccionar la ROM. [Preparación local, procedencia y licencias](ProcedenciaYLicencias.md).
+La aplicación WinForms compila como proyecto separado en .NET Framework 4.8 con sus propios lectores NitroFS y NARC. El primer uso genera automáticamente el catálogo local desde la ROM y coteja la clasificación de las especies con PokéAPI. Los registros identifican las formas por nombre de especie e índice de forma. [Preparación local, procedencia y licencias](ProcedenciaYLicencias.md).
 
 ## Especies y semilla
 
-Cada casilla de especie habilitada realiza una tirada independiente, con reposición, sobre el mismo conjunto de candidatos. Con ambos filtros activados hay 1.025 candidatos. Desactivar legendarios excluye 71 y desactivar singulares excluye 23. Todas las tiradas escriben la especie base con forma cero. Los niveles, las tasas y la posición de cada casilla de encuentro se conservan. [Clasificación de PokeAPI](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon_species.csv)
+Cada casilla de especie habilitada realiza una tirada independiente, con reposición, sobre el mismo conjunto de candidatos. En el modo estándar, todas las especies elegibles tienen la misma probabilidad. Con ambos filtros activados hay 1.025 candidatos. Desactivar legendarios excluye 71 y desactivar singulares excluye 23. Todas las tiradas escriben la especie base con forma cero. Los niveles, las tasas y la posición de cada casilla de encuentro se conservan. [Clasificación de PokeAPI](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon_species.csv)
 
 La semilla se interpreta como texto, con distinción entre mayúsculas y minúsculas. Cada categoría usa HMAC-SHA-256 con contador y muestreo por rechazo. Se descartan valores del extremo que harían que algunos índices recibieran más resultados al calcular el resto. Dos ejecuciones con la misma semilla y configuración producen la misma ROM y el mismo registro. Semillas distintas pueden coincidir en una configuración con pocas tiradas, porque el número de resultados posibles es finito.
+
+## Randomización progresiva por nivel
+
+La opción viene desactivada. Al activarla, la probabilidad de cada especie se pondera con la suma de sus seis estadísticas base en la ROM original. A nivel 1 se favorecen las sumas bajas y a nivel 100 se favorecen las altas. El peso varía linealmente entre ambos extremos y siempre queda entre 1 y 4 en términos relativos. Los filtros de legendarios y singulares siguen determinando qué especies son elegibles.
+
+La ponderación usa el nivel original en entrenadores, iniciales y regalos con nivel. Usa el punto medio entero del rango de niveles de los encuentros salvajes y los claros. Los encuentros estáticos con varios niveles conservan una misma especie elegida con el promedio de esos niveles. El huevo de regalo y los registros del PWT se sortean de manera uniforme porque los registros utilizados carecen de un nivel verificado. La opción afecta al sorteo de especies y queda identificada en el registro cuando está activa.
 
 ## Cobertura de las opciones
 
