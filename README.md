@@ -8,13 +8,13 @@
 
 Pk Boundless Black 2 Randomizer es una aplicación para Windows que genera una copia randomizada de Pokémon Boundless Black 2 v1.0.6 y conserva intacta la ROM original. dezuvr es el creador y desarrollador del randomizer.
 
-> La publicación del código fuente completo está pendiente de autorización de FrostFalcon, creador del editor utilizado como base técnica.
+> Pk Boundless Black 2 Randomizer es un proyecto independiente y no está respaldado por FrostFalcon. El ejecutable independiente usa lectores NitroFS y NARC propios.
 >
-> El ejecutable v1.0.0 es independiente del editor original y usa lectores NitroFS y NARC propios.
+> FrostFalcon rechazó la autorización para distribuir el código de su editor y el ejecutable basado en él. La compilación independiente usa código propio y genera el catálogo a partir de la ROM del usuario y datos de PokéAPI. [Procedencia y licencias](Docs/ProcedenciaYLicencias.md).
 
 ### Funcionalidades actuales
 
-- **1.025 especies de las nueve generaciones.** Cada casilla de especie activada se sortea de forma independiente y con la misma probabilidad para cada especie elegible. Activa las opciones de legendarios y singulares para incluir las 1.025. El sorteo usa especies base y conserva las mecánicas de megaevolución.
+- **1.025 especies de las nueve generaciones.** En el modo estándar, cada casilla se sortea de forma independiente y con la misma probabilidad para cada especie elegible. Activa las opciones de legendarios y singulares para incluir las 1.025. El sorteo usa especies base y conserva las mecánicas de megaevolución.
 - **Encuentros salvajes y claros ocultos.** Randomiza las casillas activas y conserva los niveles y las tasas de aparición.
 - **Iniciales y entrenadores.** Cambia los tres iniciales entregados y los equipos de líderes, rivales, Alto Mando, campeones y Pokémon World Tournament (PWT). El selector de iniciales conserva los retratos y gritos originales.
 - **Estáticos y regalos.** Randomiza cinco encuentros estáticos y cinco entregas cuyos scripts se han verificado.
@@ -26,13 +26,13 @@ Pk Boundless Black 2 Randomizer es una aplicación para Windows que genera una c
 
 La versión compatible es **Pokémon Boundless Black 2 v1.0.6**. El randomizer procesa los datos de encuentros de **Teselia y Johto**. La integridad de la ROM se ha comprobado a nivel de datos. Sigue pendiente verificar los encuentros en juego en ambas regiones y cómo DexNav refleja los cambios.
 
-La **randomización progresiva** y la **compatibilidad con futuras versiones** de Boundless Black 2 están en desarrollo. [Notas técnicas y límites de cobertura](Docs/BoundlessBlack2Randomizer.md).
+La **randomización progresiva por nivel ya está implementada**. Favorece especies con estadísticas base más altas a medida que sube el nivel original de la casilla y todas las especies elegibles conservan una probabilidad positiva. La opción viene desactivada. Su validación en juego y la **compatibilidad con futuras versiones** de Boundless Black 2 siguen pendientes. [Notas técnicas y límites de cobertura](Docs/BoundlessBlack2Randomizer.md).
 
 ### Instalación
 
-Necesitas Windows y .NET Framework 4.8 o una versión compatible posterior. Descarga el ZIP de la versión v1.0.0, extráelo en una carpeta donde puedas guardar archivos y abre `PkBoundlessBlack2Randomizer.exe`. [GitHub Releases](https://github.com/dezuvr/Pk-Boundless-Black-2-Randomizer/releases) · [Descarga de .NET Framework 4.8](https://dotnet.microsoft.com/es-es/download/dotnet-framework/net48).
+Para probar la compilación local v1.0.0 necesitas Windows y .NET Framework 4.8 o una versión compatible posterior. Extrae el ZIP local en una carpeta con permisos de escritura y abre `PkBoundlessBlack2Randomizer.exe`. [Descarga de .NET Framework 4.8](https://dotnet.microsoft.com/es-es/download/dotnet-framework/net48).
 
-Si ya tienes acceso al código fuente completo, instala Visual Studio con la carga de trabajo **Desarrollo de escritorio de .NET** y el **Developer Pack de .NET Framework 4.8**. Desde la raíz del proyecto, ejecuta este comando en la PowerShell para desarrolladores de Visual Studio. El proyecto del randomizer se compila por separado y no requiere paquetes NuGet.
+Si tienes acceso al código fuente del randomizer independiente, instala Visual Studio con la carga de trabajo **Desarrollo de escritorio de .NET** y el **Developer Pack de .NET Framework 4.8**. Desde la raíz del proyecto, ejecuta este comando en la PowerShell para desarrolladores de Visual Studio. El proyecto del randomizer se compila por separado y no requiere paquetes NuGet.
 
 ```powershell
 msbuild .\Randomizer\PkBoundlessBlack2Randomizer.csproj /p:Configuration=Release
@@ -40,7 +40,7 @@ msbuild .\Randomizer\PkBoundlessBlack2Randomizer.csproj /p:Configuration=Release
 
 El ejecutable se genera en `bin/Randomizer/Release/PkBoundlessBlack2Randomizer.exe`.
 
-La primera vez que seleccionas la ROM original, el programa descarga dos fuentes públicas de GitHub, comprueba sus huellas y genera el catálogo de especies junto al ejecutable. La primera preparación requiere conexión a Internet. Con el catálogo guardado, puedes usar el programa sin conexión. [Preparación local y procedencia de los componentes](Docs/ProcedenciaYLicencias.md).
+La primera vez que seleccionas la ROM original, el programa lee los nombres y los registros de especies y formas de la ROM. Descarga y verifica un CSV de PokéAPI para cotejar la Pokédex Nacional, la generación y los filtros de legendarios y singulares. Guarda el catálogo de **1.025 especies y 389 formas** junto al ejecutable. Una vez generado, puedes usar el programa sin conexión. [Preparación local y procedencia de los componentes](Docs/ProcedenciaYLicencias.md).
 
 ### Uso
 
@@ -53,7 +53,7 @@ La primera vez que seleccionas la ROM original, el programa descarga dos fuentes
 ### Créditos y derechos
 
 - **dezuvr** · Creador y desarrollador de Pk Boundless Black 2 Randomizer.
-- **FrostFalcon** · Creador de Frost's Ultimate Gen 5 Editor, utilizado como base técnica. [Repositorio original](https://github.com/FrostFalcon/FrostsGen5Editor).
+- **FrostFalcon** · Creador de Frost's Ultimate Gen 5 Editor, base técnica de las primeras pruebas. [Repositorio original](https://github.com/FrostFalcon/FrostsGen5Editor).
 - **magickappy** · Creador de Pokémon Boundless Black 2. [Sitio del proyecto](https://magickappy.github.io/boundless-black-2/) · [Repositorio original](https://github.com/magickappy/boundless-black-2).
 
 Este es un proyecto independiente, no oficial y sin ánimo de lucro. Los derechos originales pertenecen a sus respectivos propietarios. La distribución excluye las ROM y las partidas guardadas.
@@ -64,13 +64,13 @@ Este es un proyecto independiente, no oficial y sin ánimo de lucro. Los derecho
 
 Pk Boundless Black 2 Randomizer is a Windows application that creates a randomized copy of Pokémon Boundless Black 2 v1.0.6 and keeps the original ROM intact. dezuvr created and develops the randomizer.
 
-> The release of the complete source code is pending permission from FrostFalcon, creator of the editor used as the technical foundation.
+> Pk Boundless Black 2 Randomizer is an independent project and is not endorsed by FrostFalcon. The standalone executable uses its own NitroFS and NARC readers.
 >
-> The v1.0.0 executable runs independently of the original editor and uses its own NitroFS and NARC readers.
+> FrostFalcon declined permission to distribute the editor's code and the executable based on it. The standalone build uses its own code and generates the catalog from the user's ROM and PokéAPI data. [Component provenance and licensing in Spanish](Docs/ProcedenciaYLicencias.md).
 
 ### Current features
 
-- **1,025 species across all nine generations.** Each enabled species slot is sampled independently, with equal odds for every eligible species. Enable both the Legendary and Mythical Pokémon options to include all 1,025. The randomizer selects base species and preserves Mega Evolution mechanics.
+- **1,025 species across all nine generations.** In standard mode, each slot is sampled independently, with equal odds for every eligible species. Enable both the Legendary and Mythical Pokémon options to include all 1,025. The randomizer selects base species and preserves Mega Evolution mechanics.
 - **Wild encounters and Hidden Grottos.** Randomizes active slots while preserving levels and encounter rates.
 - **Starters and Trainers.** Changes all three starter Pokémon and teams for Gym Leaders, rivals, the Elite Four, Champions, and the Pokémon World Tournament (PWT). The starter selection screen retains its original portraits and cries.
 - **Static and gift Pokémon.** Randomizes five static encounters and five gifts with verified scripts.
@@ -82,13 +82,13 @@ Pk Boundless Black 2 Randomizer is a Windows application that creates a randomiz
 
 The supported version is **Pokémon Boundless Black 2 v1.0.6**. The randomizer processes encounter data for **Unova and Johto**. ROM integrity has been checked at the data level. In-game verification of encounters in both regions and how DexNav reflects the changes is still pending.
 
-**Progressive randomization** and **support for future versions** of Boundless Black 2 are in development. [Technical notes and coverage limits in Spanish](Docs/BoundlessBlack2Randomizer.md).
+**Level-based progressive randomization is implemented** as an optional setting. It increasingly favors species with higher base stat totals as the original slot level rises, while every eligible species retains a chance of selection. The option is off by default. In-game verification and **support for future versions** of Boundless Black 2 are still pending. [Technical notes and coverage limits in Spanish](Docs/BoundlessBlack2Randomizer.md).
 
 ### Installation
 
-The app runs on Windows with .NET Framework 4.8 or a later compatible version. Download the v1.0.0 ZIP, extract it to a writable folder, and open `PkBoundlessBlack2Randomizer.exe`. [GitHub Releases](https://github.com/dezuvr/Pk-Boundless-Black-2-Randomizer/releases) · [Download .NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48).
+To test the local v1.0.0 build, use Windows with .NET Framework 4.8 or a later compatible version. Extract the local ZIP to a writable folder and open `PkBoundlessBlack2Randomizer.exe`. [Download .NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48).
 
-If you already have access to the complete source code, install Visual Studio with the **.NET desktop development** workload and the **.NET Framework 4.8 Developer Pack**. Run the following command from the project root in Visual Studio's Developer PowerShell. The randomizer project builds separately and needs no NuGet packages.
+If you have access to the standalone randomizer's source code, install Visual Studio with the **.NET desktop development** workload and the **.NET Framework 4.8 Developer Pack**. Run the following command from the project root in Visual Studio's Developer PowerShell. The randomizer project builds separately and needs no NuGet packages.
 
 ```powershell
 msbuild .\Randomizer\PkBoundlessBlack2Randomizer.csproj /p:Configuration=Release
@@ -96,7 +96,7 @@ msbuild .\Randomizer\PkBoundlessBlack2Randomizer.csproj /p:Configuration=Release
 
 The executable is built at `bin/Randomizer/Release/PkBoundlessBlack2Randomizer.exe`.
 
-When you first select the original ROM, the app downloads two public sources from GitHub, verifies their hashes, and creates the species catalog alongside the executable. Initial setup requires an internet connection. Once the catalog is saved, the app can run offline. [Local setup and component provenance in Spanish](Docs/ProcedenciaYLicencias.md).
+When you first select the original ROM, the app reads species names and records from the ROM. It downloads and verifies a PokéAPI CSV for National Pokédex IDs, generations, and the Legendary and Mythical filters. It saves a catalog of **1,025 species and 389 forms** alongside the executable. Once the catalog is ready, the app can run offline. [Local setup and component provenance in Spanish](Docs/ProcedenciaYLicencias.md).
 
 ### Usage
 
@@ -109,7 +109,7 @@ When you first select the original ROM, the app downloads two public sources fro
 ### Credits and rights
 
 - **dezuvr** · Creator and developer of Pk Boundless Black 2 Randomizer.
-- **FrostFalcon** · Creator of Frost's Ultimate Gen 5 Editor, used as the technical foundation. [Original repository](https://github.com/FrostFalcon/FrostsGen5Editor).
+- **FrostFalcon** · Creator of Frost's Ultimate Gen 5 Editor, the technical basis of the initial experiments. [Original repository](https://github.com/FrostFalcon/FrostsGen5Editor).
 - **magickappy** · Creator of Pokémon Boundless Black 2. [Project website](https://magickappy.github.io/boundless-black-2/) · [Original repository](https://github.com/magickappy/boundless-black-2).
 
 This is an independent, unofficial, nonprofit project. The original rights belong to their respective owners. ROMs and save files are excluded from distribution.
