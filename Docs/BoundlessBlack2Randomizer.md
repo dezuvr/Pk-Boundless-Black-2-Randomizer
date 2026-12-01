@@ -1,8 +1,8 @@
 # Pk Boundless Black 2 Randomizer
 
-Si ya tienes acceso a la compilación local, abre `bin\Randomizer\Release\PkBoundlessBlack2Randomizer.exe`, selecciona la ROM original de Boundless Black 2 v1.0.6 y elige un nombre de salida nuevo. Marca las opciones que quieras aplicar y pulsa **Generar ROM**. Dejar la semilla vacía genera una nueva. La aplicación muestra la semilla usada y guarda junto a la ROM un registro `.randomizer.txt` con la configuración, los SHA-256 y el resultado de cada casilla procesada.
+Abre `PkBoundlessBlack2Randomizer.exe`, selecciona la ROM original de Boundless Black 2 v1.0.6 y elige un nombre de salida nuevo. Marca las opciones que quieras aplicar y pulsa **Generar ROM**. Dejar la semilla vacía genera una nueva. La aplicación muestra la semilla usada y guarda junto a la ROM un registro `.randomizer.txt` con la configuración, los SHA-256 y el resultado de cada casilla procesada.
 
-La aplicación WinForms compila como proyecto separado en .NET Framework 4.8 y usa los lectores NitroFS y NARC de la solución. El ejecutable incorpora el catálogo y funciona sin instalar los paquetes de Frost. Los créditos del editor base se conservan en su proyecto. [Frost’s Gen 5 Editor](https://github.com/FrostFalcon/FrostsGen5Editor)
+La aplicación WinForms compila como proyecto separado en .NET Framework 4.8 con sus propios lectores NitroFS y NARC. El primer uso genera automáticamente el catálogo local al seleccionar la ROM. [Preparación local, procedencia y licencias](ProcedenciaYLicencias.md).
 
 ## Especies y semilla
 
@@ -39,10 +39,10 @@ Las habilidades ampliadas se leen en `a/0/1/6`. La ranura `i` usa el byte bajo `
 
 La aplicación abre la entrada en modo de solo lectura y exige su SHA-256 exacto. Escribe una copia temporal, relee cada byte y lo compara con el original más los cambios previstos. Vuelve a verificar el SHA-256 original antes de publicar la nueva ROM. Solo admite modificaciones de tamaño constante. Los offsets FNT y FAT, mapas, sprites y demás archivos ajenos a la operación se conservan. Rechaza una ROM ya randomizada como entrada y las salidas existentes.
 
-El verificador de la copia local compila la solución en Debug y Release, genera las ROM de comprobación en `obj` y las retira al terminar. Comprueba los campos de los encuentros, los niveles, la integridad de las evoluciones, los registros de megaevolución y los offsets exactos de los scripts. Las semillas `BB2 verification A` y `BB2 verification B` produjeron copias distintas y entre ambas aparecieron las 1.025 especies en casillas normales. La repetición de `BB2 verification A` produjo una copia y un registro idénticos. Con ambos filtros desactivados se verificó un conjunto de 931 especies.
+El verificador compila el proyecto del randomizer en Debug y Release, genera las ROM de comprobación en `obj` y las retira al terminar. Comprueba los campos de los encuentros, los niveles, la integridad de las evoluciones, los registros de megaevolución y los offsets exactos de los scripts. Las semillas `BB2 verification A` y `BB2 verification B` produjeron copias distintas y entre ambas aparecieron las 1.025 especies en casillas normales. La repetición de `BB2 verification A` produjo una copia y un registro idénticos. Con ambos filtros desactivados se verificó un conjunto de 931 especies.
 
 ```powershell
-.\Tools\Verify-Randomizer.ps1
+.\Tools\Verify-Randomizer.ps1 -Catalog '.\bin\Randomizer\Release\BoundlessBlack2Species.json'
 ```
 
 | Comprobación | SHA-256 |
