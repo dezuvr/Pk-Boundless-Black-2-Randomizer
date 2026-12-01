@@ -10,7 +10,7 @@ Pk Boundless Black 2 Randomizer es una aplicación para Windows que genera una c
 
 > La publicación del código fuente completo está pendiente de autorización de FrostFalcon, creador del editor utilizado como base técnica.
 >
-> Esta publicación contiene la documentación del proyecto. La redistribución del ejecutable también queda pendiente de autorización.
+> El ejecutable v1.0.0 es independiente del editor original y usa lectores NitroFS y NARC propios.
 
 ### Funcionalidades actuales
 
@@ -30,7 +30,7 @@ La **randomización progresiva** y la **compatibilidad con futuras versiones** d
 
 ### Instalación
 
-Para ejecutar el programa necesitas Windows y .NET Framework 4.8 o una versión compatible posterior de .NET Framework. Si ya tienes el ejecutable, abre `PkBoundlessBlack2Randomizer.exe`. [Descarga de .NET Framework 4.8](https://dotnet.microsoft.com/es-es/download/dotnet-framework/net48).
+Necesitas Windows y .NET Framework 4.8 o una versión compatible posterior. Descarga el ZIP de la versión v1.0.0, extráelo en una carpeta donde puedas guardar archivos y abre `PkBoundlessBlack2Randomizer.exe`. [GitHub Releases](https://github.com/dezuvr/Pk-Boundless-Black-2-Randomizer/releases) · [Descarga de .NET Framework 4.8](https://dotnet.microsoft.com/es-es/download/dotnet-framework/net48).
 
 Si ya tienes acceso al código fuente completo, instala Visual Studio con la carga de trabajo **Desarrollo de escritorio de .NET** y el **Developer Pack de .NET Framework 4.8**. Desde la raíz del proyecto, ejecuta este comando en la PowerShell para desarrolladores de Visual Studio. El proyecto del randomizer se compila por separado y no requiere paquetes NuGet.
 
@@ -39,6 +39,8 @@ msbuild .\Randomizer\PkBoundlessBlack2Randomizer.csproj /p:Configuration=Release
 ```
 
 El ejecutable se genera en `bin/Randomizer/Release/PkBoundlessBlack2Randomizer.exe`.
+
+La primera vez que seleccionas la ROM original, el programa descarga dos fuentes públicas de GitHub, comprueba sus huellas y genera el catálogo de especies junto al ejecutable. La primera preparación requiere conexión a Internet. Con el catálogo guardado, puedes usar el programa sin conexión. [Preparación local y procedencia de los componentes](Docs/ProcedenciaYLicencias.md).
 
 ### Uso
 
@@ -64,7 +66,7 @@ Pk Boundless Black 2 Randomizer is a Windows application that creates a randomiz
 
 > The release of the complete source code is pending permission from FrostFalcon, creator of the editor used as the technical foundation.
 >
-> This publication contains the project documentation. Redistribution of the executable is also pending permission.
+> The v1.0.0 executable runs independently of the original editor and uses its own NitroFS and NARC readers.
 
 ### Current features
 
@@ -84,7 +86,7 @@ The supported version is **Pokémon Boundless Black 2 v1.0.6**. The randomizer p
 
 ### Installation
 
-The app runs on Windows with .NET Framework 4.8 or a later compatible version of .NET Framework. If you already have the executable, open `PkBoundlessBlack2Randomizer.exe`. [Download .NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48).
+The app runs on Windows with .NET Framework 4.8 or a later compatible version. Download the v1.0.0 ZIP, extract it to a writable folder, and open `PkBoundlessBlack2Randomizer.exe`. [GitHub Releases](https://github.com/dezuvr/Pk-Boundless-Black-2-Randomizer/releases) · [Download .NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48).
 
 If you already have access to the complete source code, install Visual Studio with the **.NET desktop development** workload and the **.NET Framework 4.8 Developer Pack**. Run the following command from the project root in Visual Studio's Developer PowerShell. The randomizer project builds separately and needs no NuGet packages.
 
@@ -93,6 +95,8 @@ msbuild .\Randomizer\PkBoundlessBlack2Randomizer.csproj /p:Configuration=Release
 ```
 
 The executable is built at `bin/Randomizer/Release/PkBoundlessBlack2Randomizer.exe`.
+
+When you first select the original ROM, the app downloads two public sources from GitHub, verifies their hashes, and creates the species catalog alongside the executable. Initial setup requires an internet connection. Once the catalog is saved, the app can run offline. [Local setup and component provenance in Spanish](Docs/ProcedenciaYLicencias.md).
 
 ### Usage
 
